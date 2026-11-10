@@ -1,5 +1,5 @@
 // app.js
-// v0.43：中文 / 日本語 / English。
+// v0.44：增加可选录音完成提示和单行 Metadata 导出（不修改录音表生成规则）。
 
 function t(key) {
   return uiText(key);
@@ -2335,15 +2335,45 @@ function generate() {
   statusEl.textContent = t("status_generated");
 }
 
+// v0.44: Metadata describes the recording format, not UI options or future OTO parameters.
+function getReclistMetadata() {
+  const settings = getSettings();
+  const formats = {
+    cv: { type: "CV", mora: 2 },
+    rentanfu: { type: "RENTAN_FU", mora: 10 },
+    rentan: { type: "RENTAN_JUTSU", mora: 6 },
+    vcv: { type: "VCV", mora: settings.vcvMora },
+    cvvc: { type: "CVVC", mora: settings.vcvMora }
+  };
+  return JSON.stringify({ v: 1, ...(formats[settings.mode] ?? {}) });
+}
+
+// v0.44: Append only at copy/download time. Keep the original preview and generation intact.
+function buildExportText() {
+  const source = output.value.replace(/\s+$/u, "");
+  const endings = [];
+  if (document.getElementById("export-ending").checked) {
+    endings.push("録音終了！お疲れ様でした！");
+  }
+  if (document.getElementById("export-metadata").checked) {
+    endings.push(`#RECLIST_META: ${getReclistMetadata()}`);
+  }
+  return endings.length ? `${source}\n\n${endings.join("\n\n")}` : source;
+}
+
 async function copyOutput() {
   if (!output.value || outputDirty) generate();
 
   try {
-    await navigator.clipboard.writeText(output.value);
+    await navigator.clipboard.writeText(buildExportText());
     statusEl.textContent = t("status_copied");
   } catch {
+    // v0.44: Fallback also includes the optional export suffixes.
+    const oldText = output.value;
+    output.value = buildExportText();
     output.select();
     document.execCommand("copy");
+    output.value = oldText;
     statusEl.textContent = t("status_copied");
   }
 }
@@ -2379,7 +2409,7 @@ function downloadOutput() {
   if (!output.value || outputDirty) generate();
 
   // Windows/OREMO-oriented text files use CRLF.
-  const text = output.value.replace(/\r?\n/g, "\r\n");
+  const text = buildExportText().replace(/\r?\n/g, "\r\n");
   const encoding = getExportEncoding();
   let blob;
 

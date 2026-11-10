@@ -592,6 +592,21 @@ footer {
   flex: 0 0 auto;
 }
 
+/* v0.44: Export-only appended lines; existing preview and recording options stay unchanged. */
+.export-extra-options {
+  display: grid;
+  gap: 9px;
+  padding: 10px 0 12px;
+}
+.export-extra-options label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  cursor: pointer;
+}
+.export-extra-options input { accent-color: var(--accent); }
+.export-extra-options small { color: var(--muted); line-height: 1.45; }
+
 .author-credit {
   margin-top: 4px;
   color: var(--muted);
