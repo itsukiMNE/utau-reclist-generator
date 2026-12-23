@@ -92,6 +92,9 @@ const LANGUAGES = {
     export_ending: "添加录音结束提示",
     export_metadata: "附加 OTO Generator Metadata",
     export_extra_hint: "以下内容仅追加至导出的 TXT 末尾。在 OREMO 中看到这些项目时，跳过即可，无需录音。",
+    // v0.44: Link to the companion OTO template tool.
+    oto_companion_note: "配套工具（测试中）：录音完成后，可使用",
+    oto_companion_suffix: "生成原音设定模板。",
     export_encoding_hint: "使用 OREMO 时请选择 ANSI，否则录音表会乱码。",
     encoding_ansi: "ANSI（OREMO）",
     encoding_utf8: "UTF-8",
@@ -214,6 +217,9 @@ const LANGUAGES = {
     export_ending: "録音終了メッセージを追加",
     export_metadata: "OTO Generator 用 Metadata を追加",
     export_extra_hint: "コピー・保存する TXT の末尾にのみ追加します。OREMO では録音項目として扱われます。",
+    // v0.44: Link to the companion OTO template tool.
+    oto_companion_note: "連携ツール（テスト中）：録音後は",
+    oto_companion_suffix: "原音設定テンプレートの作成に利用できます。",
     export_encoding_hint: "OREMOで使用する場合はANSIを選択してください。ANSI以外では文字化けします。",
     encoding_ansi: "ANSI（OREMO用）",
     encoding_utf8: "UTF-8",
@@ -336,6 +342,9 @@ const LANGUAGES = {
     export_ending: "Add recording-finished message",
     export_metadata: "Include OTO Generator Metadata",
     export_extra_hint: "Appended only to copied/saved TXT files. OREMO will treat these lines as recording items.",
+    // v0.44: Link to the companion OTO template tool.
+    oto_companion_note: "Companion tool (in testing): After recording, use",
+    oto_companion_suffix: "to generate an OTO template.",
     export_encoding_hint: "Select ANSI when using OREMO. Other encodings will display garbled text in OREMO.",
     encoding_ansi: "ANSI (for OREMO)",
     encoding_utf8: "UTF-8",
